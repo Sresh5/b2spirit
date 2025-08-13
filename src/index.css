@@ -1,0 +1,45 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+:root {
+  --bg1: 255, 255, 255;
+  --bg2: 232, 239, 255;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  /* custom app styles */
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: #0C1B2A;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background:
+    radial-gradient(60% 50% at 70% 10%, rgba(var(--bg2), 0.8) 0%, rgba(var(--bg1), 0) 60%),
+    radial-gradient(60% 50% at 20% 20%, rgba(217, 229, 255, 0.65) 0%, rgba(var(--bg1), 0) 60%),
+    #fff;
+}
+
+.container-grid {
+  @apply mx-auto w-full max-w-content px-4 sm:px-6 lg:px-8;
+}
+
+/* Slow rotation for the circular GET STARTED text */
+@keyframes spin-slow { 
+  from { transform: rotate(0deg); } 
+  to { transform: rotate(360deg); } 
+}
+.spin-slow { animation: spin-slow 18s linear infinite; }
+
+/* Slightly larger container for desktop visuals */
+@media (min-width: 1280px) {
+  .container-grid { max-width: 1200px; }
+}
